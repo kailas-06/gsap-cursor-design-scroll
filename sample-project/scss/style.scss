@@ -1,0 +1,24 @@
+@import "variables";
+@import "hero";
+@import "sections";
+@import "responsive";
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#000;
+  overflow-x:hidden;
+  font-family:sans-serif;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:999;
+}

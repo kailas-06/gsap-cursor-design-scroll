@@ -1,0 +1,10 @@
+@media(max-width:768px) {
+  .split-section {
+    flex-direction: column;
+    padding: 50px 20px;
+  }
+
+  .hero .line {
+    font-size: 2.5rem;
+  }
+}

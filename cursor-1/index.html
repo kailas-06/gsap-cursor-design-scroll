@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Smoke Cursor Effect</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  overflow:hidden;
+  background:#000;
+  cursor:none;
+  font-family:Arial,sans-serif;
+}
+
+#container{
+  position:relative;
+  width:100vw;
+  height:100vh;
+}
+
+canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+h1,h2{
+  position:absolute;
+  width:100%;
+  text-align:center;
+  color:#fff;
+  z-index:10;
+  pointer-events:none;
+}
+
+h1{
+  top:40%;
+  font-size:4rem;
+}
+
+h2{
+  top:52%;
+  font-size:2rem;
+  color:#aaa;
+}
+
+/* glowing cursor */
+.cursor{
+  position:fixed;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:white;
+  pointer-events:none;
+  z-index:1000;
+  transform:translate(-50%,-50%);
+  box-shadow:
+    0 0 10px #fff,
+    0 0 25px #fff,
+    0 0 50px #00ffff;
+}
+</style>
+</head>
+
+<body>
+
+<section id="container">
+  <h1>Move the mouse</h1>
+  <h2>Smoke Cursor Effect</h2>
+
+  <canvas id="smoke"></canvas>
+  <div class="cursor"></div>
+</section>
+
+<script>
+const canvas = document.getElementById("smoke");
+const ctx = canvas.getContext("2d");
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+const cursor = document.querySelector(".cursor");
+
+let particles = [];
+let mouse = {
+  x: innerWidth / 2,
+  y: innerHeight / 2
+};
+
+window.addEventListener("mousemove", e => {
+
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+
+  cursor.style.left = mouse.x + "px";
+  cursor.style.top = mouse.y + "px";
+
+  for(let i=0;i<5;i++){
+    particles.push(new Particle());
+  }
+});
+
+class Particle{
+  constructor(){
+
+    this.x = mouse.x;
+    this.y = mouse.y;
+
+    this.size = Math.random() * 20 + 10;
+
+    this.speedX = (Math.random() - 0.5) * 2;
+    this.speedY = (Math.random() - 0.5) * 2;
+
+    this.life = 100;
+
+    this.color = `
+      rgba(
+        ${200 + Math.random()*55},
+        ${200 + Math.random()*55},
+        255,
+        0.08
+      )
+    `;
+  }
+
+  update(){
+    this.x += this.speedX;
+    this.y += this.speedY;
+
+    this.size *= 0.96;
+    this.life--;
+  }
+
+  draw(){
+    ctx.beginPath();
+
+    const gradient = ctx.createRadialGradient(
+      this.x,
+      this.y,
+      0,
+      this.x,
+      this.y,
+      this.size
+    );
+
+    gradient.addColorStop(0,this.color);
+    gradient.addColorStop(1,"transparent");
+
+    ctx.fillStyle = gradient;
+
+    ctx.arc(
+      this.x,
+      this.y,
+      this.size,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+  }
+}
+
+function animate(){
+
+  ctx.fillStyle = "rgba(0,0,0,0.08)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  for(let i=0;i<particles.length;i++){
+
+    particles[i].update();
+    particles[i].draw();
+
+    if(particles[i].size < 0.5 || particles[i].life <= 0){
+      particles.splice(i,1);
+      i--;
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+});
+</script>
+
+</body>
+</html>

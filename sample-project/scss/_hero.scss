@@ -1,0 +1,18 @@
+.hero {
+  height: 100vh;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .line {
+    color: white;
+    font-size: 5rem;
+    opacity: 0;
+  }
+}
